@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 3.12 is my local venv; 3.13 checks I am not relying on an old quirk.
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+
+      - name: Run tests
+        run: pytest -v
+
+      # The figure script is part of the deliverable: if it breaks, CI says so.
+      - name: Regenerate the J0 figure
+        run: python scripts/fig_open_loop.py

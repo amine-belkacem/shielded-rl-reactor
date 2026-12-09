@@ -1,0 +1,5 @@
+case,coolant_flow_L_min,vent_opening,t_first_T_violation_min,t_first_P_violation_min,T_max_reached_K,P_max_reached_bar
+"85 %, inputs held",36.772,0.7083,,,376.10,2.000
+"85 %, coolant flow halved",18.386,0.7083,0.7,,398.83,2.182
+"85 %, vent closed",36.772,0.0000,,0.8,376.10,8.645
+"50 %, inputs held, T + 0.5 K",29.873,0.4167,1.0,1.0,434.30,3.321

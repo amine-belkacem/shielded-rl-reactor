@@ -1,0 +1,5 @@
+# Versions I run locally (Python 3.12, Windows 11). CI installs the same pins.
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.2.0

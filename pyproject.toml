@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shielded-rl-reactor"
+version = "0.0.0"
+description = "Does a safety shield let PPO beat PID and MPC on an exothermic reactor without ever breaking a constraint?"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Mohamed Amine Belkacem" }]
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0", "scipy>=1.13", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
